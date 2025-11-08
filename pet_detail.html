@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center mb-4">{{ pet.name }} - Details</h2>
+
+<div class="pet-detail-card">
+    <img src="{{ url_for('static', filename='adopted/' ~ pet.image) }}" alt="{{ pet.name }}" style="max-width:300px;">
+    <ul>
+        <li><strong>ID:</strong> {{ pet.id }}</li>
+        <li><strong>Name:</strong> {{ pet.name }}</li>
+        <li><strong>Breed:</strong> {{ pet.breed }}</li>
+        <li><strong>Age:</strong> {{ pet.age }}</li>
+        <li><strong>Gender:</strong> {{ pet.gender }}</li>
+        <li><strong>Status:</strong> {{ pet.status }}</li>
+        <li><strong>Email:</strong> {{ pet.email }}</li>
+        <li><strong>Phone:</strong> {{ pet.phone }}</li>
+        <li><strong>Location:</strong> {{ pet.place }}, {{ pet.state }}</li>
+        <li><strong>Description:</strong> {{ pet.description }}</li>
+        <!-- Add any other fields from CSV here -->
+    </ul>
+    <a href="{{ url_for('adopted_pets_page') }}" class="w3-button w3-grey">Back</a>
+</div>
+
+{% endblock %}
